@@ -1,0 +1,37 @@
+type User @table {
+  createdAt: Timestamp!
+  displayName: String
+  email: String
+}
+
+type Prompt @table {
+  user: User!
+  text: String!
+  createdAt: Timestamp!
+}
+
+type Track @table {
+  user: User!
+  prompt: Prompt
+  title: String!
+  artist: String!
+  audioUrl: String!
+  albumArtUrl: String!
+  createdAt: Timestamp!
+  genre: String
+  duration: Int
+}
+
+type Playlist @table {
+  user: User!
+  name: String!
+  createdAt: Timestamp!
+  description: String
+}
+
+type PlaylistTrack @table(key: ["playlist", "track"]) {
+  playlist: Playlist!
+  track: Track!
+  position: Int!
+  addedAt: Timestamp!
+}
